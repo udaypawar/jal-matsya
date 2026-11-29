@@ -10,7 +10,7 @@ import { formatPrice } from "@/components/home/format"
 import { PageHeader } from "@/components/home/page-header"
 import { Container, ProductGrid, SectionHeading } from "@/components/home/sections"
 import { JsonLd } from "@/components/json-ld"
-import { categoryJsonLd, categoryPath, pageMetadata } from "@/lib/seo"
+import { categoryJsonLd, categoryOgImagePath, categoryPath, pageMetadata, ogImage } from "@/lib/seo"
 
 // One static page per category (/pomfret/, /sea-fish/, …); anything else is a 404.
 export const dynamicParams = false
@@ -30,7 +30,12 @@ export async function generateMetadata({ params }: PageProps<"/[category]">): Pr
     title: category.seoTitle,
     description: category.description,
     path: categoryPath(category.slug),
-    image: category.image ? { url: category.image, alt: `Fresh ${category.name}` } : undefined,
+    image: {
+      url: categoryOgImagePath(category.slug),
+      alt: `Fresh ${category.name.toLowerCase()} delivered in Thane by ${site.name}`,
+      width: ogImage.width,
+      height: ogImage.height,
+    },
   })
 }
 
@@ -54,7 +59,7 @@ export default async function CategoryPage({ params }: PageProps<"/[category]">)
         <p>{category.intro}</p>
         <p className="text-sm">
           From <strong className="text-foreground">{formatPrice(fromPrice)}</strong> {priceUnit} ·
-          priced on gross weight · home delivery 8 am – 12 pm
+          priced on gross weight · home delivery {site.delivery.daysShort}, {site.delivery.hours}
         </p>
         <EnquireLink
           message={`Hi ${site.name}, I'd like to order ${name}. What's available for tomorrow?`}

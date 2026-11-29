@@ -26,7 +26,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
       <div className="relative">
         <Art
           image={product.image}
-          alt={product.name}
+          alt={`${product.name}, ${product.pack.toLowerCase()}`}
           tone={product.tone}
           icon={category?.icon}
           className={cn("aspect-square", product.soldOut && "opacity-60 grayscale")}

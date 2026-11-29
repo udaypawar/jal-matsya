@@ -3,19 +3,21 @@ import { MessageCircle, Phone } from "lucide-react"
 import { site } from "@/components/home/content"
 import { EnquireLink } from "@/components/home/enquiry"
 import { PageHeader } from "@/components/home/page-header"
-import { Follow, Process, Terms } from "@/components/home/sections"
-import { pageMetadata } from "@/lib/seo"
+import { Faq, Follow, Process, Terms } from "@/components/home/sections"
+import { JsonLd } from "@/components/json-ld"
+import { faqJsonLd, pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
   title: "How to order fresh fish in Thane",
   description:
-    "Order fresh fish on WhatsApp a day in advance. Minimum 1 kg per fish and ₹400 per order, priced on gross weight, delivered across Thane 8 am – 12 pm. Pay by Google Pay.",
+    "Order fresh fish on WhatsApp a day in advance. Minimum 1 kg per fish and ₹400 per order, priced on gross weight, delivered in Thane Wed–Sun.",
   path: "/how-to-order/",
 })
 
 export default function HowToOrderPage() {
   return (
     <>
+      <JsonLd data={faqJsonLd()} />
       <PageHeader
         trail={[{ name: "How to order", path: "/how-to-order/" }]}
         title="How to order fresh fish in Thane"
@@ -38,6 +40,7 @@ export default function HowToOrderPage() {
       </PageHeader>
       <Process />
       <Terms />
+      <Faq />
       <Follow />
     </>
   )

@@ -67,6 +67,8 @@ export function Hero() {
                   tone={s.tone}
                   icon={s.icon}
                   sizes="(min-width: 768px) 50vw, 100vw"
+                  // The first slide's photo is the largest above-the-fold element (LCP).
+                  priority={i === 0}
                   className="absolute inset-y-0 right-0 w-full opacity-30 md:relative md:h-full md:w-full md:[mask-image:linear-gradient(to_right,transparent,black_30%)] md:opacity-100"
                 />
               </div>

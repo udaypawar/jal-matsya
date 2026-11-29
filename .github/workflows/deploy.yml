@@ -44,8 +44,8 @@ jobs:
       - name: Typecheck
         run: yarn typecheck
 
-      # Gives the site's base path: "/jal-matsya" for udaypawar.github.io/jal-matsya,
-      # or "" once a custom domain is set. Skipped on PRs (no Pages permissions needed).
+      # Gives the site's URL and base path from the repo's Pages settings: https://www.jalmatsya.com
+      # and "" with the custom domain. Skipped on PRs (no Pages permissions needed).
       - name: Configure Pages
         id: pages
         if: github.event_name != 'pull_request'

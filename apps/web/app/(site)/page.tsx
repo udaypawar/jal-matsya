@@ -14,14 +14,20 @@ import {
   WhyUs,
 } from "@/components/home/sections"
 import { JsonLd } from "@/components/json-ld"
-import { defaultDescription, localBusinessJsonLd, pageMetadata, websiteJsonLd } from "@/lib/seo"
+import {
+  defaultDescription,
+  localBusinessJsonLd,
+  pageMetadata,
+  videosJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo"
 
 export const metadata = pageMetadata({ description: defaultDescription, path: "/" })
 
 export default function Home() {
   return (
     <>
-      <JsonLd data={[localBusinessJsonLd(), websiteJsonLd()]} />
+      <JsonLd data={[localBusinessJsonLd(), websiteJsonLd(), ...videosJsonLd()]} />
       <Hero />
       <TrustStrip />
       <BestSellers />

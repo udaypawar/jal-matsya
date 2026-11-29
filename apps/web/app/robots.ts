@@ -6,9 +6,8 @@ import { absoluteUrl } from "@/lib/seo"
 export const dynamic = "force-static"
 
 /*
- * Crawlers only read robots.txt from a domain's root. On a GitHub Pages project site
- * (udaypawar.github.io/jal-matsya) this file is served under the base path and ignored,
- * so submit the sitemap in Google Search Console instead. With a custom domain it applies.
+ * Served at https://www.jalmatsya.com/robots.txt. Crawlers only read robots.txt at a
+ * domain's root, so this needs the custom domain (a base path would make it ignored).
  *
  * Policy: every crawler is welcome, including AI search, assistant and training bots, so
  * the shop can be found and cited in AI answers. They're listed by name to make that

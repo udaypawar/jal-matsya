@@ -17,7 +17,7 @@ const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 const defaultTitle = `${site.name} · Fresh fish delivered in Thane`
 
 export const metadata: Metadata = {
-  // Trailing slash so relative URLs resolve under the base path (e.g. /jal-matsya/).
+  // Trailing slash so relative URLs resolve under a base path, if one is ever used.
   metadataBase: new URL(`${siteUrl}/`),
   title: { default: defaultTitle, template: `%s · ${site.name}` },
   description: defaultDescription,
@@ -42,7 +42,6 @@ export const metadata: Metadata = {
   },
   // Icon hrefs aren't resolved against metadataBase, so the base path is added here.
   icons: { apple: { url: `${basePath}/apple-touch-icon.png`, sizes: "180x180" } },
-  robots: { index: true, follow: true },
 }
 
 export const viewport: Viewport = {

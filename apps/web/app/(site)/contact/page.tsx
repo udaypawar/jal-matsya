@@ -10,7 +10,7 @@ import { localBusinessJsonLd, pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
   title: "Contact us",
-  description: `Contact ${site.name} in ${site.area}: WhatsApp or call ${site.phone}, or email ${site.email}. Fresh fish home delivery across ${site.serviceArea}, 8 am – 12 pm.`,
+  description: `Contact ${site.name}, ${site.area}: call or WhatsApp ${site.phone}, or email us. Fresh fish delivery in ${site.serviceArea}, ${site.delivery.daysShort}, ${site.delivery.hours}.`,
   path: "/contact/",
 })
 
@@ -72,14 +72,22 @@ export default function ContactPage() {
               </Detail>
             </a>
           </li>
-          <li className={cardClass}>
-            <Detail icon={MapPin} title="Location">
-              {site.area} · delivery in {site.serviceArea} only
-            </Detail>
+          <li>
+            <a
+              href={site.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${cardClass} hover:border-primary`}
+            >
+              <Detail icon={MapPin} title="Location · Google Maps">
+                {site.area} {site.postalCode} · delivery in {site.serviceArea} only
+              </Detail>
+            </a>
           </li>
           <li className={cardClass}>
-            <Detail icon={Clock} title="Delivery hours">
-              8:00 am – 12:00 pm · order a day in advance, cancel before 10:00 pm
+            <Detail icon={Clock} title="Delivery days & hours">
+              {site.delivery.days}, {site.delivery.hours} · order a day in advance, cancel before
+              10:00 pm
             </Detail>
           </li>
           <li className={cardClass}>

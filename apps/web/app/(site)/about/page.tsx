@@ -6,9 +6,8 @@ import { localBusinessJsonLd, pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
   title: "About us",
-  description: `${site.name} is a Thane fish delivery service founded by ${site.founder} in January 2026: handpicked catch, cleaned and cut your way, honest weight and doorstep delivery.`,
+  description: `${site.name} is a Thane fish delivery service founded in January 2026: handpicked catch, cleaned and cut your way, honest weight and doorstep delivery.`,
   path: "/about/",
-  image: { url: "/images/about.jpg", alt: "Fish sellers at a local market" },
 })
 
 export default function AboutPage() {

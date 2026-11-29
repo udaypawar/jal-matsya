@@ -2,9 +2,11 @@ import type { Metadata } from "next"
 
 import {
   categories,
+  faqs,
   products,
   site,
   socials,
+  videos,
   type Category,
   type Product,
 } from "@/components/home/content"
@@ -12,16 +14,13 @@ import {
 /*
  * SEO helpers. Server-only: SITE_URL is read at build time, never shipped to the browser.
  *
- * SITE_URL is the public URL of the site including any base path, e.g.
- * https://udaypawar.github.io/jal-matsya. CI sets it from actions/configure-pages, so it
- * follows a custom domain automatically; the fallback covers local and PR builds.
+ * SITE_URL is the public URL of the site including any base path. CI sets it from
+ * actions/configure-pages (the repo's Pages custom domain); the fallback covers local and
+ * PR builds.
  */
-export const siteUrl = (process.env.SITE_URL || "https://udaypawar.github.io/jal-matsya").replace(
-  /\/+$/,
-  ""
-)
+export const siteUrl = (process.env.SITE_URL || "https://www.jalmatsya.com").replace(/\/+$/, "")
 
-/** Deploy base path ("" or e.g. "/jal-matsya"), for root-relative paths such as robots rules. */
+/** Deploy base path ("" on the custom domain), for root-relative paths such as manifest icons. */
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
 /** Absolute URL for a site path such as "/about/" or "/images/about.jpg". */
@@ -49,7 +48,7 @@ export function defaultShareImage() {
 }
 
 export const defaultDescription =
-  "Fresh surmai, pomfret, prawns, crabs and more, cleaned and cut your way and delivered to your doorstep in Thane between 8 am and 12 pm. Order on WhatsApp: +91 98332 08788."
+  "Fresh surmai, pomfret, prawns and crabs, cleaned and cut your way and delivered to your door in Thane, Wed–Sun, 8 am – 12 pm. WhatsApp: +91 98332 08788."
 
 /**
  * Per-page metadata with a canonical URL and matching Open Graph / Twitter tags.
@@ -66,12 +65,12 @@ export function pageMetadata({
   description: string
   /** Site path with trailing slash, e.g. "/pomfret/". */
   path: string
-  /** Optional page-specific share image (a /public path); defaults to the site card. */
-  image?: { url: string; alt: string }
+  /** Optional page-specific share image (a site path); defaults to the site card. */
+  image?: { url: string; alt: string; width?: number; height?: number }
 }): Metadata {
   const url = absoluteUrl(path)
   const fullTitle = title ? `${title} · ${site.name}` : undefined
-  const images = [image ? { url: absoluteUrl(image.url), alt: image.alt } : defaultShareImage()]
+  const images = [image ? { ...image, url: absoluteUrl(image.url) } : defaultShareImage()]
   return {
     ...(title && { title }),
     description,
@@ -97,6 +96,9 @@ export function pageMetadata({
 /* ---------- Routes ---------- */
 
 export const categoryPath = (slug: string) => `/${slug}/`
+
+/** Landscape share card for a category, rendered by app/og/[file]/route.tsx. */
+export const categoryOgImagePath = (slug: string) => `/og/${slug}.png`
 
 /** Every indexable page, used by the sitemap. */
 export const sitePages = [
@@ -126,18 +128,21 @@ export function localBusinessJsonLd() {
     email: site.email,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Majiwada",
       addressLocality: "Thane",
       addressRegion: "Maharashtra",
+      postalCode: site.postalCode,
       addressCountry: "IN",
-      streetAddress: "Majiwada",
     },
+    geo: { "@type": "GeoCoordinates", ...site.geo },
+    hasMap: site.mapsCidUrl,
     areaServed: { "@type": "City", name: site.serviceArea },
     founder: { "@type": "Person", name: site.founder },
     foundingDate: "2026-01-09",
     currenciesAccepted: "INR",
     paymentAccepted: "Google Pay, UPI",
     priceRange: priceRange(),
-    sameAs: socials.map((s) => s.href),
+    sameAs: [site.mapsCidUrl, ...socials.map((s) => s.href)],
   }
 }
 
@@ -204,6 +209,33 @@ export function categoryJsonLd(category: Category, items: Product[]) {
       item: productJsonLd(p),
     })),
   }
+}
+
+export function faqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  }
+}
+
+export function videosJsonLd() {
+  return videos.items.map((v) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.title,
+    description: `${v.title}. ${site.name}: fresh fish home delivery in ${site.serviceArea}. Order on WhatsApp ${site.phone}.`,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+    uploadDate: v.uploadDate,
+    duration: v.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+    publisher: { "@id": businessId },
+  }))
 }
 
 function priceRange() {

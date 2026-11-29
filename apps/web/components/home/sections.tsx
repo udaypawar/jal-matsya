@@ -3,7 +3,7 @@
 import * as React from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronRight, MessageCircle, Play } from "lucide-react"
+import { ChevronDown, ChevronRight, MessageCircle, Play } from "lucide-react"
 
 import {
   Carousel,
@@ -19,6 +19,7 @@ import {
   about,
   bestSellerIds,
   categories,
+  faqs,
   features,
   follow,
   process,
@@ -31,6 +32,7 @@ import {
   videos,
   whyUs,
   type Product,
+  type Video as VideoItem,
 } from "./content"
 import { EnquireLink } from "./enquiry"
 import { ProductCard } from "./product-card"
@@ -334,14 +336,14 @@ export function Testimonials() {
 }
 
 /** Click-to-play YouTube embeds: only a thumbnail loads until a video is chosen. */
-function Video({ id, index }: { id: string; index: number }) {
+function Video({ video: { id, title } }: { video: VideoItem }) {
   const [playing, setPlaying] = React.useState(false)
   return (
     <div className="relative aspect-video overflow-hidden rounded-xl bg-charcoal">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
-          title={`Jal Matsya video ${index + 1}`}
+          title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           className="absolute inset-0 size-full"
@@ -350,13 +352,15 @@ function Video({ id, index }: { id: string; index: number }) {
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label={`Play Jal Matsya video ${index + 1}`}
+          aria-label={`Play video: ${title}`}
           className="group absolute inset-0"
         >
           <Image
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
             alt=""
             fill
+            // YouTube serves its own thumbnail sizes; skip the local loader.
+            unoptimized
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -374,9 +378,9 @@ export function Videos() {
     <Container id="videos">
       <SectionHeading eyebrow={videos.eyebrow} title={videos.title} />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {videos.ids.map((id, i) => (
-          <li key={id}>
-            <Video id={id} index={i} />
+        {videos.items.map((video) => (
+          <li key={video.id}>
+            <Video video={video} />
           </li>
         ))}
       </ul>
@@ -413,6 +417,32 @@ export function Terms() {
           </li>
         ))}
       </ul>
+    </Container>
+  )
+}
+
+/**
+ * Frequently asked questions. Native <details> keeps every answer in the HTML (readable
+ * by search and AI crawlers that don't run JavaScript) while staying collapsible.
+ */
+export function Faq() {
+  return (
+    <Container id="faq">
+      <SectionHeading eyebrow="FAQ" title="Frequently asked questions" center />
+      <div className="mx-auto max-w-3xl divide-y rounded-xl border bg-card">
+        {faqs.map(({ question, answer }) => (
+          <details key={question} className="group px-5 py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+              <h3>{question}</h3>
+              <ChevronDown
+                className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <p className="mt-2 text-sm text-muted-foreground">{answer}</p>
+          </details>
+        ))}
+      </div>
     </Container>
   )
 }

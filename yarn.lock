@@ -6598,6 +6598,7 @@ __metadata:
     react-hook-form: "npm:^7.92.0"
     react-is: "npm:^19.3.1"
     recharts: "npm:3.11.2"
+    sharp: "npm:^0.35.5"
     sonner: "npm:^2.0.8"
     swiper: "npm:^14.5.0"
     tailwindcss: "npm:^4.3.5"
