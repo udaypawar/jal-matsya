@@ -284,7 +284,7 @@ export const products: Product[] = [
   {
     id: "khapari-small",
     name: "Khapari Pomfret",
-    pack: "Medium size",
+    pack: "Small size",
     price: 1200,
     mrp: 1500,
     category: "pomfret",
@@ -304,7 +304,7 @@ export const products: Product[] = [
   {
     id: "halwa-small",
     name: "Halwa (Black Pomfret)",
-    pack: "Medium size",
+    pack: "Small size",
     price: 1100,
     mrp: 1300,
     category: "pomfret",
@@ -345,7 +345,7 @@ export const products: Product[] = [
   {
     id: "rawas-small",
     name: "Rawas (Indian Salmon)",
-    pack: "Medium size",
+    pack: "Small size",
     price: 1100,
     mrp: 1300,
     category: "sea-fish",
