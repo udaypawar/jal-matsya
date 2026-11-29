@@ -51,9 +51,8 @@ export function Hero() {
                   <p className="inline-block rounded-full bg-[#fbbc34] px-3 py-1 text-xs font-semibold tracking-wide text-[#242424] uppercase">
                     {s.eyebrow}
                   </p>
-                  <h2 className="text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">
-                    {s.title}
-                  </h2>
+                  {/* The first slide's title is the home page's single <h1>. */}
+                  <Heading level={i === 0 ? 1 : 2}>{s.title}</Heading>
                   <p className="max-w-md text-sm text-white/85 sm:text-base">{s.body}</p>
                   <EnquireLink
                     message={s.cta.message}
@@ -68,6 +67,8 @@ export function Hero() {
                   tone={s.tone}
                   icon={s.icon}
                   sizes="(min-width: 768px) 50vw, 100vw"
+                  // The first slide's photo is the largest above-the-fold element (LCP).
+                  priority={i === 0}
                   className="absolute inset-y-0 right-0 w-full opacity-30 md:relative md:h-full md:w-full md:[mask-image:linear-gradient(to_right,transparent,black_30%)] md:opacity-100"
                 />
               </div>
@@ -117,5 +118,12 @@ export function Hero() {
         ))}
       </div>
     </section>
+  )
+}
+
+function Heading({ level, children }: { level: 1 | 2; children: React.ReactNode }) {
+  const Tag = level === 1 ? "h1" : "h2"
+  return (
+    <Tag className="text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">{children}</Tag>
   )
 }

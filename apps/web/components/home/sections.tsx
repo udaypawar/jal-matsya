@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { MessageCircle, Play } from "lucide-react"
+import Link from "next/link"
+import { ChevronDown, ChevronRight, MessageCircle, Play } from "lucide-react"
 
 import {
   Carousel,
@@ -18,6 +19,7 @@ import {
   about,
   bestSellerIds,
   categories,
+  faqs,
   features,
   follow,
   process,
@@ -30,6 +32,7 @@ import {
   videos,
   whyUs,
   type Product,
+  type Video as VideoItem,
 } from "./content"
 import { EnquireLink } from "./enquiry"
 import { ProductCard } from "./product-card"
@@ -52,14 +55,17 @@ export function Eyebrow({
   )
 }
 
-function SectionHeading({
+export function SectionHeading({
   eyebrow,
   title,
   center = false,
+  more,
 }: {
   eyebrow?: string
   title: string
   center?: boolean
+  /** Optional "see more" link shown on the right. */
+  more?: { href: string; label: string }
 }) {
   return (
     <div
@@ -74,11 +80,20 @@ function SectionHeading({
         {/* Short underline accent under the title */}
         <span className={cn("block h-1 w-12 rounded-full bg-emphasis", center && "mx-auto")} />
       </div>
+      {more && (
+        <Link
+          href={more.href}
+          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+        >
+          {more.label}
+          <ChevronRight className="size-4" aria-hidden />
+        </Link>
+      )}
     </div>
   )
 }
 
-function Container({
+export function Container({
   id,
   className,
   children,
@@ -119,6 +134,19 @@ function ProductRow({ items }: { items: Product[] }) {
   )
 }
 
+/** All products of a category in a responsive grid (category pages). */
+export function ProductGrid({ items }: { items: Product[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+      {items.map((p) => (
+        <li key={p.id}>
+          <ProductCard product={p} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function TrustStrip() {
   return (
     <section aria-label="Why shop with us" className="mx-auto max-w-7xl px-4 pt-6 sm:pt-8">
@@ -156,7 +184,10 @@ export function Categories() {
       <ul className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
         {categories.map((c) => (
           <li key={c.slug}>
-            <a href={`#${c.slug}`} className="group flex flex-col items-center gap-2 text-center">
+            <Link
+              href={`/${c.slug}/`}
+              className="group flex flex-col items-center gap-2 text-center"
+            >
               <Art
                 image={c.image}
                 alt=""
@@ -169,7 +200,7 @@ export function Categories() {
                 {c.name}
               </span>
               <span className="hidden text-xs text-muted-foreground sm:block">{c.blurb}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -186,7 +217,10 @@ export function CategoryShelves() {
         if (!items.length) return null
         return (
           <Container key={c.slug} id={c.slug} band={i % 2 === 1}>
-            <SectionHeading title={c.name} />
+            <SectionHeading
+              title={c.name}
+              more={{ href: `/${c.slug}/`, label: `All ${c.name.toLowerCase()}` }}
+            />
             <ProductRow items={items} />
           </Container>
         )
@@ -302,14 +336,14 @@ export function Testimonials() {
 }
 
 /** Click-to-play YouTube embeds: only a thumbnail loads until a video is chosen. */
-function Video({ id, index }: { id: string; index: number }) {
+function Video({ video: { id, title } }: { video: VideoItem }) {
   const [playing, setPlaying] = React.useState(false)
   return (
     <div className="relative aspect-video overflow-hidden rounded-xl bg-charcoal">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
-          title={`Jal Matsya video ${index + 1}`}
+          title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           className="absolute inset-0 size-full"
@@ -318,13 +352,15 @@ function Video({ id, index }: { id: string; index: number }) {
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label={`Play Jal Matsya video ${index + 1}`}
+          aria-label={`Play video: ${title}`}
           className="group absolute inset-0"
         >
           <Image
             src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
             alt=""
             fill
+            // YouTube serves its own thumbnail sizes; skip the local loader.
+            unoptimized
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -342,9 +378,9 @@ export function Videos() {
     <Container id="videos">
       <SectionHeading eyebrow={videos.eyebrow} title={videos.title} />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {videos.ids.map((id, i) => (
-          <li key={id}>
-            <Video id={id} index={i} />
+        {videos.items.map((video) => (
+          <li key={video.id}>
+            <Video video={video} />
           </li>
         ))}
       </ul>
@@ -381,6 +417,32 @@ export function Terms() {
           </li>
         ))}
       </ul>
+    </Container>
+  )
+}
+
+/**
+ * Frequently asked questions. Native <details> keeps every answer in the HTML (readable
+ * by search and AI crawlers that don't run JavaScript) while staying collapsible.
+ */
+export function Faq() {
+  return (
+    <Container id="faq">
+      <SectionHeading eyebrow="FAQ" title="Frequently asked questions" center />
+      <div className="mx-auto max-w-3xl divide-y rounded-xl border bg-card">
+        {faqs.map(({ question, answer }) => (
+          <details key={question} className="group px-5 py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+              <h3>{question}</h3>
+              <ChevronDown
+                className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <p className="mt-2 text-sm text-muted-foreground">{answer}</p>
+          </details>
+        ))}
+      </div>
     </Container>
   )
 }

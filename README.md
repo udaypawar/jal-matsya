@@ -105,14 +105,37 @@ GitHub Pages without a Node server. `.github/workflows/deploy.yml` handles CI/CD
   `apps/web/out` is published to GitHub Pages.
 
 **One-time setup:** in the GitHub repo, open **Settings → Pages → Build and deployment** and set
-**Source** to **GitHub Actions**. The site is then served at
-`https://udaypawar.github.io/jal-matsya/`.
+**Source** to **GitHub Actions**, and under **Custom domain** enter `www.jalmatsya.com` and
+tick **Enforce HTTPS**. The site is served at `https://www.jalmatsya.com/`.
+
+DNS (at the domain registrar): `www` is a `CNAME` to `udaypawar.github.io`; the bare domain
+`jalmatsya.com` has four `A` records, `185.199.108.153`, `185.199.109.153`,
+`185.199.110.153` and `185.199.111.153`, so it redirects to `www`.
 
 **Base path:** project sites live under `/<repo>`. CI reads it from `actions/configure-pages` and
 passes it to the build as `PAGES_BASE_PATH`, so links, CSS and JS get the prefix automatically.
-Local files in `public/` referenced from code (e.g. photos) must go through `asset()` from
-`components/home/art.tsx`, because `next/image` does not add the prefix to them. With a custom
-domain the base path becomes empty and nothing else needs to change.
+Use `next/link` for internal links (a plain `<a href="/…">` misses the prefix). Photos in
+`public/images/` go through `next/image`; its loader adds the prefix. CI also passes the full
+public URL as `SITE_URL` (canonical links, sitemap, structured data). With a custom domain both
+follow automatically and nothing else needs to change.
+
+**Images:** `yarn build` / `yarn dev` first run `scripts/optimize-images.mjs` (in `apps/web`),
+which writes resized WebP copies of `public/images/*` to `public/_img/` (git-ignored).
+`lib/image-loader.ts` points `next/image` at the right size. To add a photo, drop it in
+`public/images/` and reference it as `/images/<file>`.
+
+## SEO
+
+Generated at build time from `apps/web/components/home/content.ts` (edit content there):
+
+- `sitemap.xml`, `robots.txt` (all crawlers allowed, AI bots listed explicitly), `llms.txt`
+  (Markdown summary for AI assistants), `manifest.webmanifest`
+- Per-page titles, descriptions, canonical URLs and share cards (`/og.png`, `/og/<category>.png`)
+- schema.org JSON-LD: LocalBusiness, BreadcrumbList, product lists with prices, FAQPage, VideoObject
+- Helpers live in `apps/web/lib/seo.ts`. New indexable page? Add it to `sitePages` there.
+
+`robots.txt` and `llms.txt` only take effect at a domain root, so they rely on the custom
+domain. Submit `https://www.jalmatsya.com/sitemap.xml` in Google Search Console.
 
 **Preview the export locally:**
 

@@ -6,7 +6,8 @@ import { cn } from "@jal-matsya/ui/lib/utils"
 
 import { Art } from "./art"
 import { categories, priceUnit, site, type Product } from "./content"
-import { EnquireLink, formatPrice, productMessage } from "./enquiry"
+import { EnquireLink, productMessage } from "./enquiry"
+import { formatPrice } from "./format"
 
 export function ProductCard({ product, className }: { product: Product; className?: string }) {
   const category = categories.find((c) => c.slug === product.category)
@@ -25,7 +26,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
       <div className="relative">
         <Art
           image={product.image}
-          alt={product.name}
+          alt={`${product.name}, ${product.pack.toLowerCase()}`}
           tone={product.tone}
           icon={category?.icon}
           className={cn("aspect-square", product.soldOut && "opacity-60 grayscale")}
@@ -51,6 +52,9 @@ export function ProductCard({ product, className }: { product: Product; classNam
           {product.name}
         </h3>
         <p className="text-xs text-muted-foreground">{product.pack}</p>
+        {product.note && (
+          <p className="text-xs font-medium text-foreground-secondary">{product.note}</p>
+        )}
         {product.rating && (
           <p className="flex items-center gap-1 text-xs text-foreground-secondary">
             <Star className="size-3.5 fill-emphasis text-emphasis" aria-hidden />

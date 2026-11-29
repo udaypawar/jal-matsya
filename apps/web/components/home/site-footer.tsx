@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Mail, MapPin, Phone, User } from "lucide-react"
 
 import { categories, footer, site, socials } from "./content"
@@ -28,9 +29,9 @@ export function SiteFooter() {
         <FooterList title="Categories">
           {categories.map((c) => (
             <li key={c.slug}>
-              <a href={`#${c.slug}`} className="hover:text-white">
+              <Link href={`/${c.slug}/`} className="hover:text-white">
                 {c.name}
-              </a>
+              </Link>
             </li>
           ))}
         </FooterList>
@@ -38,9 +39,9 @@ export function SiteFooter() {
         <FooterList title="Useful links">
           {footer.links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} className="hover:text-white">
+              <Link href={l.href} className="hover:text-white">
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </FooterList>
@@ -49,9 +50,18 @@ export function SiteFooter() {
           <li className="flex gap-2">
             <User className="mt-0.5 size-4 shrink-0 text-[#fbbc34]" /> {site.founder}, Founder
           </li>
-          <li className="flex gap-2">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-[#fbbc34]" /> {site.area} · Delivery in{" "}
-            {site.serviceArea} only
+          <li>
+            <a
+              href={site.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex gap-2 hover:text-white"
+            >
+              <MapPin className="mt-0.5 size-4 shrink-0 text-[#fbbc34]" />
+              <span>
+                {site.area} {site.postalCode} · Delivery in {site.serviceArea} only
+              </span>
+            </a>
           </li>
           <li>
             <a href={site.phoneHref} className="flex gap-2 hover:text-white">

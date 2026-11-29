@@ -31,9 +31,9 @@ export function MobileBar() {
             </Link>
           </li>
           <li>
-            <a href="#shop" className={tabClass}>
+            <Link href="/#shop" className={tabClass}>
               <LayoutGrid className="size-5" /> Categories
-            </a>
+            </Link>
           </li>
           <li>
             <a href={site.phoneHref} className={tabClass}>

@@ -1,10 +1,12 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu, MessageCircle, Phone } from "lucide-react"
 
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -14,6 +16,13 @@ import {
 
 import { announcement, categories, navLinks, site, socials } from "./content"
 import { EnquireLink } from "./enquiry"
+
+/** Compares paths ignoring the trailing slash, so "/pomfret" matches "/pomfret/". */
+function useIsCurrent() {
+  const pathname = usePathname()
+  const strip = (path: string) => path.replace(/\/+$/, "") || "/"
+  return (href: string) => strip(pathname) === strip(href)
+}
 
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   return (
@@ -44,6 +53,7 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
 }
 
 function MobileMenu() {
+  const isCurrent = useIsCurrent()
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -66,12 +76,15 @@ function MobileMenu() {
           <ul className="divide-y border-b">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="block px-5 py-3.5 text-sm font-medium tracking-wide text-foreground uppercase hover:bg-accent"
-                >
-                  {l.label}
-                </a>
+                <SheetClose asChild>
+                  <Link
+                    href={l.href}
+                    aria-current={isCurrent(l.href) ? "page" : undefined}
+                    className="block px-5 py-3.5 text-sm font-medium tracking-wide text-foreground uppercase hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:text-primary"
+                  >
+                    {l.label}
+                  </Link>
+                </SheetClose>
               </li>
             ))}
           </ul>
@@ -93,6 +106,7 @@ function MobileMenu() {
 }
 
 export function SiteHeader() {
+  const isCurrent = useIsCurrent()
   return (
     <header className="sticky top-0 z-40 bg-background shadow-sm lg:static">
       {/* Top bar */}
@@ -140,12 +154,13 @@ export function SiteHeader() {
         <ul className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-4">
           {navLinks.map((l) => (
             <li key={l.href} className="shrink-0">
-              <a
+              <Link
                 href={l.href}
-                className="block px-3 py-3.5 text-[13px] font-medium tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-colors hover:bg-white/10"
+                aria-current={isCurrent(l.href) ? "page" : undefined}
+                className="block px-3 py-3.5 text-[13px] font-medium tracking-wide whitespace-nowrap text-primary-foreground uppercase transition-colors hover:bg-white/10 aria-[current=page]:bg-white/15"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -156,12 +171,13 @@ export function SiteHeader() {
         <ul className="flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 py-2">
           {categories.map((c) => (
             <li key={c.slug} className="shrink-0">
-              <a
-                href={`#${c.slug}`}
-                className="block rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground"
+              <Link
+                href={`/${c.slug}/`}
+                aria-current={isCurrent(`/${c.slug}/`) ? "page" : undefined}
+                className="block rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground"
               >
                 {c.name}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

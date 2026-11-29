@@ -6,11 +6,6 @@ import { cn } from "@jal-matsya/ui/lib/utils"
 
 import type { Tone } from "./content"
 
-/** Prefix the deploy base path (e.g. /jal-matsya on GitHub Pages) onto /public files. */
-export function asset(path: string) {
-  return path.startsWith("/") ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}` : path
-}
-
 /* Fixed brand tints (not theme tokens): placeholders keep the same look in light
    and dark mode, the way a photo would. */
 const tones: Record<Tone, string> = {
@@ -23,7 +18,8 @@ const tones: Record<Tone, string> = {
 }
 
 /**
- * Image slot. Renders `image` when set, otherwise a tinted gradient with an icon so
+ * Image slot. Renders `image` (a /images/… path; lib/image-loader.ts serves a resized
+ * WebP with the deploy base path) when set, otherwise a tinted gradient with an icon so
  * the layout holds until real photography is dropped into apps/web/public/.
  */
 export function Art({
@@ -34,6 +30,7 @@ export function Art({
   className,
   iconClassName,
   sizes = "(min-width: 1024px) 25vw, 50vw",
+  priority = false,
 }: {
   image?: string
   alt: string
@@ -42,11 +39,20 @@ export function Art({
   className?: string
   iconClassName?: string
   sizes?: string
+  /** Above-the-fold image (e.g. the first hero slide): load eagerly at high priority. */
+  priority?: boolean
 }) {
   return (
     <div className={cn("relative overflow-hidden bg-linear-to-br", tones[tone], className)}>
       {image ? (
-        <Image src={asset(image)} alt={alt} fill sizes={sizes} className="object-cover" />
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          sizes={sizes}
+          className="object-cover"
+          {...(priority && { loading: "eager", fetchPriority: "high" })}
+        />
       ) : (
         <Icon
           aria-hidden
