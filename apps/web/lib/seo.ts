@@ -174,6 +174,7 @@ function productJsonLd(product: Product) {
   return {
     "@type": "Product",
     name: `${product.name} (${product.pack})`,
+    ...(product.note && { description: product.note }),
     ...(product.image && { image: absoluteUrl(product.image) }),
     category: categories.find((c) => c.slug === product.category)?.name,
     brand: { "@type": "Brand", name: site.name },

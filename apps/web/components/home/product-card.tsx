@@ -52,6 +52,9 @@ export function ProductCard({ product, className }: { product: Product; classNam
           {product.name}
         </h3>
         <p className="text-xs text-muted-foreground">{product.pack}</p>
+        {product.note && (
+          <p className="text-xs font-medium text-foreground-secondary">{product.note}</p>
+        )}
         {product.rating && (
           <p className="flex items-center gap-1 text-xs text-foreground-secondary">
             <Star className="size-3.5 fill-emphasis text-emphasis" aria-hidden />

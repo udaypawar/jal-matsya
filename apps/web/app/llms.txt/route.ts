@@ -48,7 +48,7 @@ export function GET() {
       link(c.name, categoryPath(c.slug), c.intro),
       ...productsIn(c.slug).map(
         (p) =>
-          `  - ${p.name}, ${p.pack.toLowerCase()}: ${formatPrice(p.price)} ${priceUnit}${p.soldOut ? " (sold out)" : ""}`
+          `  - ${p.name}, ${p.pack.toLowerCase()}: ${formatPrice(p.price)} ${priceUnit}${p.note ? ` (${p.note.toLowerCase()})` : ""}${p.soldOut ? " (sold out)" : ""}`
       ),
     ]),
     "",
