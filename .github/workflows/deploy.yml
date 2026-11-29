@@ -55,6 +55,8 @@ jobs:
         run: yarn build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Absolute site URL for canonical links, sitemap.xml and structured data.
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
           NEXT_TELEMETRY_DISABLED: 1
 
       - name: Upload Pages artifact

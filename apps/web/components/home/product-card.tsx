@@ -6,7 +6,8 @@ import { cn } from "@jal-matsya/ui/lib/utils"
 
 import { Art } from "./art"
 import { categories, priceUnit, site, type Product } from "./content"
-import { EnquireLink, formatPrice, productMessage } from "./enquiry"
+import { EnquireLink, productMessage } from "./enquiry"
+import { formatPrice } from "./format"
 
 export function ProductCard({ product, className }: { product: Product; className?: string }) {
   const category = categories.find((c) => c.slug === product.category)

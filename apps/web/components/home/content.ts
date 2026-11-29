@@ -57,12 +57,19 @@ export const socials = [
 export const priceUnit = "per kg"
 
 export type Category = {
+  /** Also the page URL: /<slug>/ */
   slug: string
   name: string
   blurb: string
   icon: LucideIcon
   tone: Tone
   image?: string
+  /** Search-result title for the category page (" · Jal Matsya" is appended). */
+  seoTitle: string
+  /** Meta description for the category page (~150 characters). */
+  description: string
+  /** Opening paragraph on the category page. */
+  intro: string
 }
 
 export const categories: Category[] = [
@@ -73,6 +80,11 @@ export const categories: Category[] = [
     blurb: "White, Khapari, Halwa",
     icon: Fish,
     tone: "teal",
+    seoTitle: "Fresh Pomfret, Khapari & Halwa delivered in Thane",
+    description:
+      "Buy fresh white pomfret, Khapari pomfret and Halwa (black pomfret) in Thane, from jumbo to small sizes. Cleaned and cut your way, delivered 8 am – 12 pm.",
+    intro:
+      "White pomfret, Khapari pomfret and Halwa (black pomfret), from jumbo to small sizes. Tell us how you cook it — whole for tandoor, scored for tawa fry, or in curry pieces — and we'll clean and cut it before it reaches your door.",
   },
   {
     slug: "sea-fish",
@@ -81,6 +93,11 @@ export const categories: Category[] = [
     blurb: "Surmai, Rawas, Bangda, Bombil",
     icon: FishSymbol,
     tone: "aqua",
+    seoTitle: "Fresh Surmai, Rawas, Bangda & Bombil delivered in Thane",
+    description:
+      "Order fresh sea fish in Thane: Surmai (king fish), Rawas, Jitada, Bangda, Bombil, Karli, Mushi and Mandeli. Cleaned, cut and delivered to your doorstep.",
+    intro:
+      "Surmai (king fish), Rawas (Indian salmon), Jitada, Bangda (mackerel), Bombil (Bombay duck), Karli, Mushi and Mandeli — picked from the day's catch. Slices, curry cut or whole, cleaned the way you like.",
   },
   {
     slug: "prawns",
@@ -89,6 +106,11 @@ export const categories: Category[] = [
     blurb: "Red tiger, white, Ola Jawala",
     icon: Shrimp,
     tone: "coral",
+    seoTitle: "Fresh Red Tiger & White Prawns delivered in Thane",
+    description:
+      "Buy fresh red tiger prawns, white prawns and Ola Jawala (baby shrimp) in Thane. Large and medium sizes, cleaned on request and delivered to your door.",
+    intro:
+      "Red tiger prawns and white prawns in large and medium sizes, plus fresh Ola Jawala (baby shrimp). Prawns are weighed before cleaning, then cleaned and deveined on request.",
   },
   {
     slug: "crabs-squid",
@@ -97,15 +119,20 @@ export const categories: Category[] = [
     blurb: "Mud crabs, Mahakul",
     icon: Shell,
     tone: "sand",
+    seoTitle: "Fresh Mud Crabs & Squid (Mahakul) delivered in Thane",
+    description:
+      "Order fresh mud crabs (4–6 or 5–7 pieces per kg) and Mahakul (squid) in Thane. Cleaned on request and delivered to your doorstep between 8 am and 12 pm.",
+    intro:
+      "Fresh mud crabs, graded by size (4–6 or 5–7 pieces per kg), and Mahakul (squid). Ask us to clean them so they're ready for your masala.",
   },
 ]
 
 export const navLinks = [
   { label: "Home", href: "/" },
-  ...categories.map((c) => ({ label: c.name, href: `#${c.slug}` })),
-  { label: "How to order", href: "#how-to-order" },
-  { label: "Videos", href: "#videos" },
-  { label: "Contact", href: "#contact" },
+  ...categories.map((c) => ({ label: c.name, href: `/${c.slug}/` })),
+  { label: "How to order", href: "/how-to-order/" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
 ]
 
 export type Slide = {
@@ -689,11 +716,11 @@ export const footer = {
   blurb:
     "Fresh fish and seafood delivered to your doorstep in Thane — handpicked, cleaned and cut your way.",
   links: [
-    { label: "About us", href: "#about" },
-    { label: "How to order", href: "#how-to-order" },
-    { label: "Terms & conditions", href: "#terms" },
-    { label: "Videos", href: "#videos" },
-    { label: "Contact", href: "#contact" },
+    { label: "About us", href: "/about/" },
+    { label: "How to order", href: "/how-to-order/" },
+    { label: "Terms & conditions", href: "/how-to-order/#terms" },
+    { label: "Videos", href: "/#videos" },
+    { label: "Contact", href: "/contact/" },
   ],
 }
 

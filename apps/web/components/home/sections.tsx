@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { MessageCircle, Play } from "lucide-react"
+import Link from "next/link"
+import { ChevronRight, MessageCircle, Play } from "lucide-react"
 
 import {
   Carousel,
@@ -52,14 +53,17 @@ export function Eyebrow({
   )
 }
 
-function SectionHeading({
+export function SectionHeading({
   eyebrow,
   title,
   center = false,
+  more,
 }: {
   eyebrow?: string
   title: string
   center?: boolean
+  /** Optional "see more" link shown on the right. */
+  more?: { href: string; label: string }
 }) {
   return (
     <div
@@ -74,11 +78,20 @@ function SectionHeading({
         {/* Short underline accent under the title */}
         <span className={cn("block h-1 w-12 rounded-full bg-emphasis", center && "mx-auto")} />
       </div>
+      {more && (
+        <Link
+          href={more.href}
+          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+        >
+          {more.label}
+          <ChevronRight className="size-4" aria-hidden />
+        </Link>
+      )}
     </div>
   )
 }
 
-function Container({
+export function Container({
   id,
   className,
   children,
@@ -119,6 +132,19 @@ function ProductRow({ items }: { items: Product[] }) {
   )
 }
 
+/** All products of a category in a responsive grid (category pages). */
+export function ProductGrid({ items }: { items: Product[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+      {items.map((p) => (
+        <li key={p.id}>
+          <ProductCard product={p} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function TrustStrip() {
   return (
     <section aria-label="Why shop with us" className="mx-auto max-w-7xl px-4 pt-6 sm:pt-8">
@@ -156,7 +182,10 @@ export function Categories() {
       <ul className="mx-auto grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
         {categories.map((c) => (
           <li key={c.slug}>
-            <a href={`#${c.slug}`} className="group flex flex-col items-center gap-2 text-center">
+            <Link
+              href={`/${c.slug}/`}
+              className="group flex flex-col items-center gap-2 text-center"
+            >
               <Art
                 image={c.image}
                 alt=""
@@ -169,7 +198,7 @@ export function Categories() {
                 {c.name}
               </span>
               <span className="hidden text-xs text-muted-foreground sm:block">{c.blurb}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -186,7 +215,10 @@ export function CategoryShelves() {
         if (!items.length) return null
         return (
           <Container key={c.slug} id={c.slug} band={i % 2 === 1}>
-            <SectionHeading title={c.name} />
+            <SectionHeading
+              title={c.name}
+              more={{ href: `/${c.slug}/`, label: `All ${c.name.toLowerCase()}` }}
+            />
             <ProductRow items={items} />
           </Container>
         )

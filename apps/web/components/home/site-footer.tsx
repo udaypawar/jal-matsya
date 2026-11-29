@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Mail, MapPin, Phone, User } from "lucide-react"
 
 import { categories, footer, site, socials } from "./content"
@@ -28,9 +29,9 @@ export function SiteFooter() {
         <FooterList title="Categories">
           {categories.map((c) => (
             <li key={c.slug}>
-              <a href={`#${c.slug}`} className="hover:text-white">
+              <Link href={`/${c.slug}/`} className="hover:text-white">
                 {c.name}
-              </a>
+              </Link>
             </li>
           ))}
         </FooterList>
@@ -38,9 +39,9 @@ export function SiteFooter() {
         <FooterList title="Useful links">
           {footer.links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} className="hover:text-white">
+              <Link href={l.href} className="hover:text-white">
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </FooterList>

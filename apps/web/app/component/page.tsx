@@ -6,8 +6,10 @@ import { showcase } from "@/components/showcase/registry"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 export const metadata: Metadata = {
-  title: "Components · Jal Matsya",
+  title: "Components",
   description: "Every component in the @jal-matsya/ui design system, with live examples.",
+  // Internal design-system showcase: keep it out of search results.
+  robots: { index: false, follow: false },
 }
 
 export default function ComponentsPage() {
@@ -24,7 +26,7 @@ export default function ComponentsPage() {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-10">
+      <main id="main" className="mx-auto max-w-7xl px-4 py-10">
         <div className="mb-10 max-w-2xl">
           <h1 className="text-3xl font-semibold tracking-tight">Components</h1>
           <p className="mt-2 text-muted-foreground">
