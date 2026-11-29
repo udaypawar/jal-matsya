@@ -1152,7 +1152,7 @@ __metadata:
     embla-carousel-react: "npm:^8.6.0"
     eslint: "npm:^10.16.0"
     input-otp: "npm:^1.5.0"
-    lucide-react: "npm:^1.82.0"
+    lucide-react: "npm:^1.83.0"
     next-themes: "npm:^0.4.6"
     radix-ui: "npm:^1.8.1"
     react: "npm:^19.3.1"
@@ -1160,7 +1160,7 @@ __metadata:
     react-dom: "npm:^19.3.1"
     react-hook-form: "npm:^7.92.0"
     react-is: "npm:^19.3.1"
-    react-resizable-panels: "npm:^4.26.0"
+    react-resizable-panels: "npm:^4.27.0"
     recharts: "npm:3.11.2"
     shadcn: "npm:^4.23.1"
     sonner: "npm:^2.0.8"
@@ -5046,7 +5046,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lucide-react@npm:^1.82.0":
+"lucide-react@npm:^1.83.0":
   version: 1.83.0
   resolution: "lucide-react@npm:1.83.0"
   peerDependencies:
@@ -5773,7 +5773,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-resizable-panels@npm:^4.26.0":
+"react-resizable-panels@npm:^4.27.0":
   version: 4.27.0
   resolution: "react-resizable-panels@npm:4.27.0"
   peerDependencies:
@@ -6590,7 +6590,7 @@ __metadata:
     "@types/react-dom": "npm:^19.3.0"
     "@types/react-is": "npm:^19"
     eslint: "npm:^10.16.0"
-    lucide-react: "npm:^1.82.0"
+    lucide-react: "npm:^1.83.0"
     next: "npm:^16.4.6"
     next-themes: "npm:^0.4.6"
     react: "npm:^19.3.1"
